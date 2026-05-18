@@ -1,0 +1,14 @@
+apiVersion: ec2.aws.upbound.io/v1beta1
+kind: Instance
+metadata:
+  name: dev-server
+spec:
+  forProvider:
+    ami: ami-00000000 # LocalStack default
+    instanceType: t3.micro
+    region: us-east-1
+    tags:
+      Name: Crossplane-Dev-Server
+      Environment: LocalStack
+  providerConfigRef:
+    name: ministack

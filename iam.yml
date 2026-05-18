@@ -1,0 +1,44 @@
+apiVersion: iam.aws.upbound.io/v1beta1
+kind: User
+metadata:
+  name: dev-user
+spec:
+  forProvider: {}
+  providerConfigRef:
+    name: ministack
+---
+apiVersion: iam.aws.upbound.io/v1beta1
+kind: Policy
+metadata:
+  name: dev-s3-policy
+spec:
+  forProvider:
+    policy: |
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": ["s3:ListBucket", "s3:GetObject"],
+            "Resource": [
+              "arn:aws:s3:::mac-crossplane-v1",
+              "arn:aws:s3:::mac-crossplane-v1/*"
+            ]
+          }
+        ]
+      }
+  providerConfigRef:
+    name: ministack
+---
+apiVersion: iam.aws.upbound.io/v1beta1
+kind: UserPolicyAttachment
+metadata:
+  name: dev-user-attach
+spec:
+  forProvider:
+    policyArnSelector:
+      matchControllerRef: true
+    userSelector:
+      matchControllerRef: true
+  providerConfigRef:
+    name: ministack
